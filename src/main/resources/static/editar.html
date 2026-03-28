@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar - AgroBigData</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        .form-container { background: white; border-radius: 10px; padding: 30px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+        .form-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; padding-bottom: 15px; border-bottom: 2px solid #f0f0f0; }
+        .form-header h2 { font-size: 1.4rem; color: #1a6b3c; }
+        .btn-volver { padding: 8px 18px; background: #eee; border: none; border-radius: 6px; cursor: pointer; font-size: 0.9rem; font-weight: 600; }
+        .btn-volver:hover { background: #ddd; }
+        .seccion { margin-bottom: 25px; }
+        .seccion h3 { font-size: 0.9rem; text-transform: uppercase; color: #1a6b3c; letter-spacing: 1px; margin-bottom: 15px; padding-bottom: 5px; border-bottom: 1px solid #eee; }
+        .grid-campos { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; }
+        .campo { display: flex; flex-direction: column; gap: 4px; }
+        .campo label { font-size: 0.78rem; text-transform: uppercase; color: #999; letter-spacing: 0.5px; }
+        .campo input, .campo select { padding: 8px 12px; border: 1px solid #ddd; border-radius: 6px; font-size: 0.95rem; outline: none; transition: border 0.2s; }
+        .campo input:focus, .campo select:focus { border-color: #1a6b3c; }
+        .acciones-form { display: flex; gap: 10px; margin-top: 30px; }
+        .btn-guardar { padding: 10px 25px; background: #1a6b3c; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 1rem; }
+        .btn-guardar:hover { background: #145c32; }
+        .mensaje { padding: 12px 20px; border-radius: 6px; margin-bottom: 20px; display: none; font-weight: 600; }
+        .mensaje.ok { background: #eafaf1; color: #27ae60; display: block; }
+        .mensaje.error { background: #fdecea; color: #e74c3c; display: block; }
+    </style>
+</head>
+<body>
+<nav class="navbar">
+    <h1>🌾 AgroBigData</h1>
+</nav>
+<div class="container">
+    <div class="form-container">
+        <div class="form-header">
+            <h2 id="tituloEditar">Editando...</h2>
+            <button class="btn-volver" onclick="window.location.href='index.html'">← Volver</button>
+        </div>
+        <div id="mensaje" class="mensaje"></div>
+        <div class="seccion">
+            <h3>Datos Generales</h3>
+            <div class="grid-campos">
+                <div class="campo"><label>Titular CCPP</label><input id="f-titularCcpp" type="text"></div>
+                <div class="campo"><label>CUIT</label><input id="f-cuit" type="text"></div>
+                <div class="campo"><label>Nombre Establecimiento</label><input id="f-nombreEstablecimiento" type="text"></div>
+                <div class="campo"><label>Provincia</label><input id="f-provincia" type="text"></div>
+                <div class="campo"><label>Departamento</label><input id="f-departamento" type="text"></div>
+                <div class="campo"><label>Localidad</label><input id="f-localidad" type="text"></div>
+                <div class="campo"><label>Estado</label><input id="f-estado" type="text"></div>
+                <div class="campo"><label>Riesgo</label>
+                    <select id="f-riesgo">
+                        <option value="">Sin datos</option>
+                        <option value="ALTO">Alto</option>
+                        <option value="MEDIO">Medio</option>
+                        <option value="BAJO">Bajo</option>
+                    </select>
+                </div>
+                <div class="campo"><label>Áreas Protegidas</label><input id="f-areasProtegidas" type="text"></div>
+                <div class="campo"><label>Latitud</label><input id="f-latitud" type="text"></div>
+                <div class="campo"><label>Longitud</label><input id="f-longitud" type="text"></div>
+            </div>
+        </div>
+        <div class="seccion">
+            <h3>Datos 21/22</h3>
+            <div class="grid-campos">
+                <div class="campo"><label>Área Total (ha)</label><input id="f-areaTotalHa" type="text"></div>
+                <div class="campo"><label>Agrícola 2022 (ha)</label><input id="f-agricola2022Ha" type="text"></div>
+                <div class="campo"><label>Desmonte (ha)</label><input id="f-desmonteHa" type="text"></div>
+                <div class="campo"><label>Reemplazo Pastizal (ha)</label><input id="f-reemplazoPastizalHa" type="text"></div>
+                <div class="campo"><label>Espejo de Agua 21/22 (ha)</label><input id="f-espejoAgua2122Ha" type="text"></div>
+                <div class="campo"><label>Pastizal y Bajos no Sembrados 21/22 (ha)</label><input id="f-pastizalBajosNoSembrados2122Ha" type="text"></div>
+                <div class="campo"><label>Monte 21/22 (ha)</label><input id="f-monte2122Ha" type="text"></div>
+                <div class="campo"><label>Casco, Aguadas, Caminos 21/22 (ha)</label><input id="f-cascoAguadasCaminosCorrales2122Ha" type="text"></div>
+                <div class="campo"><label>Imagen Satelital 21/22</label><input id="f-imagenSatelital2122" type="text"></div>
+                <div class="campo"><label>Fecha 21/22</label><input id="f-fecha2122" type="text"></div>
+            </div>
+        </div>
+        <div class="seccion">
+            <h3>Datos 2007</h3>
+            <div class="grid-campos">
+                <div class="campo"><label>Agrícola 2007 (ha)</label><input id="f-agricola2007Ha" type="text"></div>
+                <div class="campo"><label>Espejo de Agua 2007 (ha)</label><input id="f-espejoAgua2007Ha" type="text"></div>
+                <div class="campo"><label>Pastizal y Bajos no Sembrados 2007 (ha)</label><input id="f-pastizalBajosNoSembrados2007Ha" type="text"></div>
+                <div class="campo"><label>Monte 2007 (ha)</label><input id="f-monte2007Ha" type="text"></div>
+                <div class="campo"><label>Casco, Aguadas, Caminos 2007 (ha)</label><input id="f-cascoAguadasCaminosCorrales2007Ha" type="text"></div>
+                <div class="campo"><label>Imagen Satelital 2007</label><input id="f-imagenSatelital2007" type="text"></div>
+                <div class="campo"><label>Fecha 2007</label><input id="f-fecha2007" type="text"></div>
+            </div>
+        </div>
+        <div class="seccion">
+            <h3>Soja 21/22</h3>
+            <div class="grid-campos">
+                <div class="campo"><label>Área Soja Aprobada (ha)</label><input id="f-areaSojaAprobada2122Ha" type="text"></div>
+                <div class="campo"><label>Área Soja Total (ha)</label><input id="f-areaSojaTotal2122Ha" type="text"></div>
+                <div class="campo"><label>Área Soja Desaprobada (ha)</label><input id="f-areaSojaDesaprobada2122Ha" type="text"></div>
+            </div>
+        </div>
+        <div class="acciones-form">
+            <button class="btn-guardar" onclick="guardar()">💾 Guardar cambios</button>
+            <button class="btn-volver" onclick="window.location.href='index.html'">← Cancelar</button>
+        </div>
+    </div>
+</div>
+<script src="js/editar.js"></script>
+</body>
+</html>

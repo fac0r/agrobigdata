@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroBigData</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <h1>🌾 AgroBigData</h1>
+</nav>
+
+<div class="container">
+
+    <!-- CARDS -->
+    <div class="cards">
+        <div class="card total">
+            <h3>Total Establecimientos</h3>
+            <div class="number" id="totalEstablecimientos">-</div>
+        </div>
+        <div class="card alto">
+            <h3>Riesgo Alto</h3>
+            <div class="number" id="totalAlto">-</div>
+        </div>
+        <div class="card medio">
+            <h3>Riesgo Medio</h3>
+            <div class="number" id="totalMedio">-</div>
+        </div>
+        <div class="card bajo">
+            <h3>Riesgo Bajo</h3>
+            <div class="number" id="totalBajo">-</div>
+        </div>
+    </div>
+
+    <!-- FILTROS -->
+    <div class="filtros">
+        <div class="filtro-grupo">
+            <label for="filtroProvincia">Provincia</label>
+            <select id="filtroProvincia">
+                <option value="">Todas</option>
+            </select>
+        </div>
+        <div class="filtro-grupo">
+            <label for="filtroTitular">Titular CCPP</label>
+            <select id="filtroTitular">
+                <option value="">Todos</option>
+            </select>
+        </div>
+        <div class="filtro-grupo">
+            <label for="filtroRiesgo">Riesgo</label>
+            <select id="filtroRiesgo">
+                <option value="">Todos</option>
+                <option value="ALTO">Alto</option>
+                <option value="MEDIO">Medio</option>
+                <option value="BAJO">Bajo</option>
+            </select>
+        </div>
+        <button class="btn-limpiar" onclick="limpiarFiltros()">Limpiar filtros</button>
+    </div>
+
+    <!-- TABLA -->
+    <div class="tabla-container">
+        <div class="tabla-header">
+            <h2>Establecimientos</h2>
+            <span class="total-resultados" id="totalResultados"></span>
+        </div>
+        <table>
+            <thead>
+            <tr>
+                <th>Establecimiento</th>
+                <th>Titular CCPP</th>
+                <th>Provincia</th>
+                <th>Localidad</th>
+                <th>Riesgo</th>
+                <th>Estado</th>
+                <th>Área Total (ha)</th>
+                <th>Acciones</th>
+            </tr>
+            </thead>
+            <tbody id="tablaBody">
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- MODAL ELIMINAR -->
+<div class="modal-overlay" id="modalEliminar">
+    <div class="modal">
+        <h3>⚠️ Confirmar eliminación</h3>
+        <p id="modalTexto">¿Estás seguro que querés eliminar este establecimiento?</p>
+        <div class="modal-btns">
+            <button class="btn-cancelar" onclick="cerrarModal()">Cancelar</button>
+            <button class="btn-confirmar" onclick="confirmarEliminar()">Eliminar</button>
+        </div>
+    </div>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>

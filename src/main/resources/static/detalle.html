@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detalle - AgroBigData</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .detalle-container { background: white; border-radius: 10px; padding: 30px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    .detalle-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; padding-bottom: 15px; border-bottom: 2px solid #f0f0f0; }
+    .detalle-header h2 { font-size: 1.4rem; color: #1a6b3c; }
+    .btn-volver { padding: 8px 18px; background: #eee; border: none; border-radius: 6px; cursor: pointer; font-size: 0.9rem; font-weight: 600; }
+    .btn-volver:hover { background: #ddd; }
+    .seccion { margin-bottom: 25px; }
+    .seccion h3 { font-size: 0.9rem; text-transform: uppercase; color: #1a6b3c; letter-spacing: 1px; margin-bottom: 15px; padding-bottom: 5px; border-bottom: 1px solid #eee; }
+    .grid-campos { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; }
+    .campo { display: flex; flex-direction: column; gap: 4px; }
+    .campo label { font-size: 0.78rem; text-transform: uppercase; color: #999; letter-spacing: 0.5px; }
+    .campo span { font-size: 0.95rem; color: #333; font-weight: 500; }
+    .acciones-detalle { display: flex; gap: 10px; margin-top: 30px; }
+    .btn-editar-detalle { padding: 10px 25px; background: #f39c12; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: 600; }
+  </style>
+</head>
+<body>
+<nav class="navbar">
+  <h1>🌾 AgroBigData</h1>
+</nav>
+<div class="container">
+  <div class="detalle-container">
+    <div class="detalle-header">
+      <h2 id="tituloDetalle">Cargando...</h2>
+      <button class="btn-volver" onclick="window.location.href='index.html'">← Volver</button>
+    </div>
+    <div class="seccion">
+      <h3>Datos Generales</h3>
+      <div class="grid-campos">
+        <div class="campo"><label>Titular CCPP</label><span id="d-titularCcpp">-</span></div>
+        <div class="campo"><label>CUIT</label><span id="d-cuit">-</span></div>
+        <div class="campo"><label>Provincia</label><span id="d-provincia">-</span></div>
+        <div class="campo"><label>Departamento</label><span id="d-departamento">-</span></div>
+        <div class="campo"><label>Localidad</label><span id="d-localidad">-</span></div>
+        <div class="campo"><label>Estado</label><span id="d-estado">-</span></div>
+        <div class="campo"><label>Riesgo</label><span id="d-riesgo">-</span></div>
+        <div class="campo"><label>Áreas Protegidas</label><span id="d-areasProtegidas">-</span></div>
+        <div class="campo"><label>Latitud</label><span id="d-latitud">-</span></div>
+        <div class="campo"><label>Longitud</label><span id="d-longitud">-</span></div>
+      </div>
+    </div>
+    <div class="seccion">
+      <h3>Datos 21/22</h3>
+      <div class="grid-campos">
+        <div class="campo"><label>Área Total (ha)</label><span id="d-areaTotalHa">-</span></div>
+        <div class="campo"><label>Agrícola 2022 (ha)</label><span id="d-agricola2022Ha">-</span></div>
+        <div class="campo"><label>Desmonte (ha)</label><span id="d-desmonteHa">-</span></div>
+        <div class="campo"><label>Reemplazo Pastizal (ha)</label><span id="d-reemplazoPastizalHa">-</span></div>
+        <div class="campo"><label>Espejo de Agua 21/22 (ha)</label><span id="d-espejoAgua2122Ha">-</span></div>
+        <div class="campo"><label>Pastizal y Bajos no Sembrados 21/22 (ha)</label><span id="d-pastizalBajosNoSembrados2122Ha">-</span></div>
+        <div class="campo"><label>Monte 21/22 (ha)</label><span id="d-monte2122Ha">-</span></div>
+        <div class="campo"><label>Casco, Aguadas, Caminos 21/22 (ha)</label><span id="d-cascoAguadasCaminosCorrales2122Ha">-</span></div>
+        <div class="campo"><label>Imagen Satelital 21/22</label><span id="d-imagenSatelital2122">-</span></div>
+        <div class="campo"><label>Fecha 21/22</label><span id="d-fecha2122">-</span></div>
+      </div>
+    </div>
+    <div class="seccion">
+      <h3>Datos 2007</h3>
+      <div class="grid-campos">
+        <div class="campo"><label>Agrícola 2007 (ha)</label><span id="d-agricola2007Ha">-</span></div>
+        <div class="campo"><label>Espejo de Agua 2007 (ha)</label><span id="d-espejoAgua2007Ha">-</span></div>
+        <div class="campo"><label>Pastizal y Bajos no Sembrados 2007 (ha)</label><span id="d-pastizalBajosNoSembrados2007Ha">-</span></div>
+        <div class="campo"><label>Monte 2007 (ha)</label><span id="d-monte2007Ha">-</span></div>
+        <div class="campo"><label>Casco, Aguadas, Caminos 2007 (ha)</label><span id="d-cascoAguadasCaminosCorrales2007Ha">-</span></div>
+        <div class="campo"><label>Imagen Satelital 2007</label><span id="d-imagenSatelital2007">-</span></div>
+        <div class="campo"><label>Fecha 2007</label><span id="d-fecha2007">-</span></div>
+      </div>
+    </div>
+    <div class="seccion">
+      <h3>Soja 21/22</h3>
+      <div class="grid-campos">
+        <div class="campo"><label>Área Soja Aprobada (ha)</label><span id="d-areaSojaAprobada2122Ha">-</span></div>
+        <div class="campo"><label>Área Soja Total (ha)</label><span id="d-areaSojaTotal2122Ha">-</span></div>
+        <div class="campo"><label>Área Soja Desaprobada (ha)</label><span id="d-areaSojaDesaprobada2122Ha">-</span></div>
+      </div>
+    </div>
+    <div class="acciones-detalle">
+      <button class="btn-editar-detalle" id="btnEditar">✏️ Editar</button>
+      <button class="btn-volver" onclick="window.location.href='index.html'">← Volver al listado</button>
+    </div>
+  </div>
+</div>
+<script src="js/detalle.js"></script>
+</body>
+</html>
